@@ -112,6 +112,46 @@ body { background: #081427; }
   box-shadow: 0 16px 42px #030d1d59;
 }
 .stat, .card { background: #132a46f2; box-shadow: 0 8px 22px #030d1d42; }
+
+/* Give the original portrait more room in the homepage introduction. */
+#home .hero {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(26px, 4.5vw, 60px);
+  border-radius: 24px;
+  border-color: #658ca56b;
+  background: linear-gradient(112deg, #0c1f35fa 16%, #112b46dc 50%, #122a4575 100%);
+  box-shadow: 0 24px 65px #02091480;
+}
+#home h1 {
+  font-size: clamp(2.7rem, 5.65vw, 5.2rem);
+  letter-spacing: -.063em;
+  margin: 9px 0 18px;
+  text-wrap: balance;
+}
+#home .lead { max-width: 38ch; font-size: clamp(1rem, 1.4vw, 1.17rem); }
+#home .btns { gap: 10px; margin-top: 24px; }
+#home .btn { min-height: 46px; }
+#home .ph {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px;
+  justify-self: end;
+  border: 1px solid #96ead48f;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #9aebdb44, #102236d9 58%, #4c88ae75);
+  box-shadow: 0 20px 52px #020914b3, 0 0 40px #80efd520;
+}
+#home .ph img {
+  aspect-ratio: 4 / 5;
+  object-position: center 40%;
+  border: 1px solid #bdf5e47a;
+  border-radius: 16px;
+}
+@media (max-width: 600px) {
+  #home .hero { grid-template-columns: minmax(0, 1fr); }
+  #home .ph { grid-row: auto; max-width: 340px; justify-self: center; }
+}
 </style>
 </head>
 <body>
