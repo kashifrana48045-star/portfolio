@@ -80,6 +80,7 @@ footer { margin-top: 42px; padding: 18px 0; border-top: 1px solid var(--line); c
 <a href="#about">About</a>
 <a href="#skills">Skills</a>
 <a href="#projects">Projects</a>
+<a href="#artifacts">Artifact Lab</a>
 <a href="#contact">Contact</a>
 </nav>
 </aside>
@@ -140,6 +141,59 @@ footer { margin-top: 42px; padding: 18px 0; border-top: 1px solid var(--line); c
 <div class="card"><h3>Final-Year Project</h3><p>Mathematics + Technology project in AI / ML / Data Analysis. Details coming soon.</p><div class="chips"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">In progress</span></div></div>
 </div></div></section>
 
+<section class="page" id="artifacts" aria-labelledby="artifacts-heading"><div class="wrap">
+<h2 id="artifacts-heading">Digital Artifact Lab</h2>
+<p>Explore how principal component analysis (PCA) reduces the number of features and how correlation affects a simple portfolio.</p>
+<div class="grid">
+<article class="card">
+<h3>PCA Projection Explorer</h3>
+<p>Change the sample data and see how the direction of greatest variance changes. PCA projects centered observations onto that direction to obtain their first-component scores.</p>
+<a class="btn p" href="MATH461_Interactive_Lab.html#module-16">Open PCA demo</a>
+</article>
+<article class="card">
+<h3>Explained Variance Explorer</h3>
+<p>Choose how many components to retain for an example with eigenvalues 4, 2, 1 and 1. Divide the sum of the retained eigenvalues by 8 to get the fraction of variance retained.</p>
+<label for="artifact-components">Components retained</label>
+<select id="artifact-components"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<p><output id="artifact-variance" for="artifact-components" aria-live="polite">50% of variance retained</output></p>
+</article>
+<article class="card">
+<h3>Correlation and Portfolio Risk</h3>
+<p>Change the correlation between two equally weighted assets, each with 20% volatility. The portfolio volatility is 20% × √((1 + correlation) / 2).</p>
+<label for="artifact-correlation">Asset correlation</label>
+<input id="artifact-correlation" type="range" min="-1" max="1" step="0.1" value="0">
+<p><output id="artifact-risk" for="artifact-correlation" aria-live="polite">Correlation 0.0 · Portfolio volatility 14.1%</output></p>
+</article>
+</div>
+<p>Lab reference <a class="btn" href="https://drimranjavaid.com/artifact-lab/">IJ Artifact Lab by Dr. Imran Javaid</a></p>
+<noscript><p>Enable JavaScript to update the interactive results.</p></noscript>
+</div></section>
+<script>
+(() => {
+  const components = document.getElementById('artifact-components');
+  const variance = document.getElementById('artifact-variance');
+  const correlation = document.getElementById('artifact-correlation');
+  const risk = document.getElementById('artifact-risk');
+  const eigenvalues = [4, 2, 1, 1];
+  const total = eigenvalues.reduce((sum, value) => sum + value, 0);
+
+  function updateVariance() {
+    const retained = eigenvalues.slice(0, Number(components.value)).reduce((sum, value) => sum + value, 0);
+    variance.value = (100 * retained / total) + '% of variance retained';
+  }
+
+  function updateRisk() {
+    const rho = Number(correlation.value);
+    const volatility = 20 * Math.sqrt((1 + rho) / 2);
+    risk.value = 'Correlation ' + rho.toFixed(1) + ' · Portfolio volatility ' + volatility.toFixed(1) + '%';
+  }
+
+  components.addEventListener('change', updateVariance);
+  correlation.addEventListener('input', updateRisk);
+  updateVariance();
+  updateRisk();
+})();
+</script>
 <section class="page" id="contact"><div class="wrap">
 <h2>Contact</h2>
 <div class="card" style="margin-top:22px"><p>Open to internships, entry-level data roles and freelance projects.</p>
