@@ -90,43 +90,32 @@ body { background: #081427; }
   background-size: 54px 54px;
   mask-image: linear-gradient(transparent, #000 21%, #000 63%, transparent);
 }
-.theme-cube {
-  --depth: clamp(38px, 6vw, 84px);
+.theme-globe {
   position: absolute;
-  top: 15%;
-  right: 7%;
-  width: calc(2 * var(--depth));
+  top: clamp(46px, 9vh, 104px);
+  right: clamp(18px, 6vw, 100px);
+  width: clamp(220px, 34vw, 420px);
   aspect-ratio: 1;
-  transform-style: preserve-3d;
-  transform: perspective(760px) rotateX(-27deg) rotateY(-34deg) rotateZ(6deg);
-  opacity: .66;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, transparent 18%, #06172b9c 67%, #030b17 100%),
+    url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg') 68% center / 200% 100% no-repeat, #153c61;
+  box-shadow: 0 0 2px 1px #9ad9ff99, 0 0 36px #4ba7ec66;
 }
-.theme-cube span {
-  position: absolute;
-  inset: 0;
-  border: 1px solid #91fceb9c;
-  background: linear-gradient(140deg, #6ef5d52e, #0c426a38);
-  box-shadow: inset 0 0 28px #7ef5ed26;
+.theme-globe canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 760px) {
+  .theme-globe { top: 22%; right: -24px; width: clamp(210px, 59vw, 310px); opacity: .85; }
 }
-.theme-cube span:nth-child(1) { transform: translateZ(var(--depth)); }
-.theme-cube span:nth-child(2) { transform: rotateY(180deg) translateZ(var(--depth)); }
-.theme-cube span:nth-child(3) { transform: rotateY(90deg) translateZ(var(--depth)); }
-.theme-cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(var(--depth)); }
-.theme-cube span:nth-child(5) { transform: rotateX(90deg) translateZ(var(--depth)); }
-.theme-cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(var(--depth)); }
 .layout { position: relative; }
 .hero {
   background: linear-gradient(100deg, #112841f5 18%, #112b46c7 65%, #17355270);
   box-shadow: 0 16px 42px #030d1d59;
 }
 .stat, .card { background: #132a46f2; box-shadow: 0 8px 22px #030d1d42; }
-@media (max-width: 760px) {
-  .theme-cube { top: 27%; right: 8%; opacity: .44; }
-}
 </style>
 </head>
 <body>
-<div class="theme-scene" aria-hidden="true"><div class="theme-cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="theme-scene" aria-hidden="true"><div class="theme-globe"><canvas width="280" height="280"></canvas></div></div>
 <div class="layout">
 <aside class="sidebar">
 <a class="brand" href="#home">Kashif Riaz</a>
@@ -256,7 +245,7 @@ body { background: #081427; }
 <div class="btns"><a class="btn" href="https://www.facebook.com/share/1CVRT5tmzU/" target="_blank" rel="noopener noreferrer">Facebook</a><a class="btn" href="https://www.linkedin.com/in/kashif-riaz-737b04365?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://www.instagram.com/kashifriaz9181?dlrf=MWlwejQ4M2J3bGdwZw==" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
 </div></section>
 
-<footer>© 2026 Kashif Riaz · Multan, Pakistan</footer>
+<footer>© 2026 Kashif Riaz · Multan, Pakistan · <a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">Earth imagery credit</a></footer>
 </main>
 </div>
 <script>
@@ -269,5 +258,80 @@ function markCurrentSection() {
 window.addEventListener('hashchange', markCurrentSection);
 markCurrentSection();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a659995d68450010',t:'MTc5NjU0MjM3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a659995d68450010',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a659995d68450010',t:'MTc5NjU0MjM3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a659995d68450010',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>
+(() => {
+  const canvas = document.querySelector('.theme-globe canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const texture = new Image();
+  texture.crossOrigin = 'anonymous';
+  texture.onload = () => {
+    const source = document.createElement('canvas');
+    source.width = texture.naturalWidth;
+    source.height = texture.naturalHeight;
+    const sampler = source.getContext('2d');
+    if (!sampler) return;
+    sampler.drawImage(texture, 0, 0);
+    const { width, height } = source;
+    const colors = sampler.getImageData(0, 0, width, height).data;
+    const size = canvas.width;
+    const frame = context.createImageData(size, size);
+    const pixels = [];
+    const tilt = .16;
+    const sinTilt = Math.sin(tilt);
+    const cosTilt = Math.cos(tilt);
+
+    for (let row = 0; row < size; row++) {
+      const y = 1 - 2 * (row + .5) / size;
+      for (let col = 0; col < size; col++) {
+        const x = 2 * (col + .5) / size - 1;
+        const depth = 1 - x * x - y * y;
+        if (depth <= 0) continue;
+        const z = Math.sqrt(depth);
+        const latitude = Math.asin(y * cosTilt + z * sinTilt);
+        const longitude = Math.atan2(x, z * cosTilt - y * sinTilt);
+        const light = .28 + .72 * Math.max(0, -.42 * x + .4 * y + .81 * z);
+        pixels.push({
+          offset: 4 * (row * size + col),
+          row: Math.min(height - 1, Math.max(0, Math.floor((.5 - latitude / Math.PI) * height))) * width,
+          longitude: (.5 + longitude / (2 * Math.PI)) * width,
+          light,
+          alpha: 255 * Math.min(1, depth * size / 3)
+        });
+      }
+    }
+
+    function draw(shift) {
+      for (const pixel of pixels) {
+        const index = 4 * (pixel.row + Math.floor((pixel.longitude + shift) % width));
+        frame.data[pixel.offset] = colors[index] * pixel.light;
+        frame.data[pixel.offset + 1] = colors[index + 1] * pixel.light;
+        frame.data[pixel.offset + 2] = colors[index + 2] * pixel.light;
+        frame.data[pixel.offset + 3] = pixel.alpha;
+      }
+      context.putImageData(frame, 0, 0);
+    }
+
+    let request;
+    let lastFrame = 0;
+    function animate(time) {
+      if (time - lastFrame >= 40) {
+        draw((.18 + (time % 46000) / 46000) * width);
+        lastFrame = time;
+      }
+      request = requestAnimationFrame(animate);
+    }
+    function applyMotionPreference() {
+      cancelAnimationFrame(request);
+      if (motion.matches) draw(.18 * width);
+      else request = requestAnimationFrame(animate);
+    }
+    motion.addEventListener('change', applyMotionPreference);
+    applyMotionPreference();
+  };
+  texture.src = 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg';
+})();
+</script>
+</body>
 </html>
