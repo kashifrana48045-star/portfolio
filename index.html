@@ -68,9 +68,65 @@ footer { margin-top: 42px; padding: 18px 0; border-top: 1px solid var(--line); c
   .ph { grid-row: 1; width: 116px; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 3D background, kept behind all content and controls. */
+body { background: #081427; }
+.theme-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 84% 21%, #204361 0%, transparent 43%),
+    radial-gradient(ellipse at 30% 84%, #14334a 0%, transparent 55%), #081427;
+}
+.theme-scene::before {
+  content: "";
+  position: absolute;
+  inset: 44% -60% -68%;
+  transform: perspective(420px) rotateX(53deg);
+  transform-origin: center top;
+  background-image: linear-gradient(#83e8df26 1px, transparent 1px),
+    linear-gradient(90deg, #83e8df26 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(transparent, #000 21%, #000 63%, transparent);
+}
+.theme-cube {
+  --depth: clamp(38px, 6vw, 84px);
+  position: absolute;
+  top: 15%;
+  right: 7%;
+  width: calc(2 * var(--depth));
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: perspective(760px) rotateX(-27deg) rotateY(-34deg) rotateZ(6deg);
+  opacity: .66;
+}
+.theme-cube span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #91fceb9c;
+  background: linear-gradient(140deg, #6ef5d52e, #0c426a38);
+  box-shadow: inset 0 0 28px #7ef5ed26;
+}
+.theme-cube span:nth-child(1) { transform: translateZ(var(--depth)); }
+.theme-cube span:nth-child(2) { transform: rotateY(180deg) translateZ(var(--depth)); }
+.theme-cube span:nth-child(3) { transform: rotateY(90deg) translateZ(var(--depth)); }
+.theme-cube span:nth-child(4) { transform: rotateY(-90deg) translateZ(var(--depth)); }
+.theme-cube span:nth-child(5) { transform: rotateX(90deg) translateZ(var(--depth)); }
+.theme-cube span:nth-child(6) { transform: rotateX(-90deg) translateZ(var(--depth)); }
+.layout { position: relative; }
+.hero {
+  background: linear-gradient(100deg, #112841f5 18%, #112b46c7 65%, #17355270);
+  box-shadow: 0 16px 42px #030d1d59;
+}
+.stat, .card { background: #132a46f2; box-shadow: 0 8px 22px #030d1d42; }
+@media (max-width: 760px) {
+  .theme-cube { top: 27%; right: 8%; opacity: .44; }
+}
 </style>
 </head>
 <body>
+<div class="theme-scene" aria-hidden="true"><div class="theme-cube"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
 <div class="layout">
 <aside class="sidebar">
 <a class="brand" href="#home">Kashif Riaz</a>
