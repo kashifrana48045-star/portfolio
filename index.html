@@ -33,8 +33,8 @@ p, dd { color: var(--muted); line-height: 1.65; }
 .earth-background::before, .earth-background::after { position: absolute; inset: 0; content: ''; }
 .earth-background::before { background: url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg') center / cover no-repeat; opacity: .08; filter: grayscale(1); }
 .earth-background::after { background: linear-gradient(90deg, #f5f5edec, #f5f5ed72 65%, #f5f5ed42), linear-gradient(0deg, #f5f5edcf 4%, transparent 50%); }
-.theme-globe { position: absolute; width: clamp(510px, 66vw, 1010px); top: 55px; right: clamp(-370px, calc(25vw - 435px), -15px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg') center / 200% 100%; filter: saturate(.72) brightness(1.13); opacity: .32; mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%); }
-.theme-globe::after { position: absolute; inset: 0; content: ''; background: linear-gradient(145deg, #a9d5ba35, #86b8d14d); mix-blend-mode: screen; }
+.theme-globe { position: absolute; width: clamp(510px, 66vw, 1010px); top: 55px; right: clamp(-370px, calc(25vw - 435px), -15px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg') center / 200% 100%; filter: saturate(.84); opacity: .48; mask-image: radial-gradient(circle closest-side, #000 86%, transparent 100%); }
+.theme-globe::after { position: absolute; inset: 0; content: ''; background: linear-gradient(145deg, #95c6ae 12%, #75a9bf 62%, #6794ba); opacity: .82; mix-blend-mode: color; }
 .theme-globe canvas { display: block; width: 100%; height: 100%; }
 .skip { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 12px; border-radius: 6px; background: var(--white); transform: translateY(-150%); }
 .skip:focus { transform: none; }
