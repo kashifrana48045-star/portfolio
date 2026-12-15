@@ -4,25 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kashif Riaz, BS Mathematics student in Multan. Explore interactive machine learning, applied mathematics, and data analysis projects.">
-  <meta name="theme-color" content="#101117">
+  <meta name="theme-color" content="#091426">
   <title>Kashif Riaz — Mathematics &amp; Data Portfolio</title>
   <style>
 :root {
   color-scheme: dark;
-  --bg: #101117;
-  --panel: #171922;
-  --panel-deep: #11131c;
-  --line: #303342;
-  --text: #f6f3fc;
-  --muted: #b7b7cc;
-  --accent: #d7c3ff;
-  --mint: #a7f3d0;
+  --bg: #091426;
+  --panel: #10223a;
+  --panel-deep: #0d1b30;
+  --line: #354c65;
+  --text: #f3f8ff;
+  --muted: #c1cfe0;
+  --accent: #a8dbff;
+  --mint: #a5efd9;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 118px; }
-body { margin: 0; color: var(--text); background: radial-gradient(ellipse 800px 550px at 75% 7rem, #261d38 0, transparent 78%), var(--bg); }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 118px; }
+body { margin: 0; color: var(--text); isolation: isolate; }
+.earth-background { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: #091426; }
+.earth-background::before, .earth-background::after { position: absolute; inset: 0; content: ""; }
+.earth-background::before {
+  background: url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg') center / cover no-repeat;
+  opacity: .27;
+  filter: grayscale(.8);
+}
+.earth-background::after {
+  background: linear-gradient(90deg, #061020ed 0%, #081629b5 47%, #09213d42 100%),
+    linear-gradient(0deg, #071223ed 0%, transparent 68%);
+}
+.theme-globe {
+  position: absolute;
+  top: clamp(62px, 11vh, 135px);
+  right: clamp(-260px, calc(23vw - 400px), 24px);
+  width: clamp(490px, 69vw, 1000px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #80baf36e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 31%, transparent 23%, #06172b7a 64%, #030b17 100%),
+    url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg') 68% center / 200% 100%;
+  box-shadow: 0 0 70px #427bb85c;
+  opacity: .67;
+}
+.theme-globe canvas { display: block; width: 100%; height: 100%; background: transparent; }
+@media (max-width: 740px) {
+  .theme-globe { top: 88px; right: -185px; width: clamp(450px, 94vw, 660px); opacity: .54; }
+  .earth-background::after { background: linear-gradient(90deg, #061020eb 0%, #081629b3 67%, #09213d58 100%), linear-gradient(0deg, #071223ec, transparent 72%); }
+}
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
 h1, h2, h3, p, figure, dl { margin: 0; }
@@ -30,7 +60,7 @@ p, dd { color: var(--muted); line-height: 1.65; }
 .shell { width: min(1200px, calc(100% - 2 * clamp(18px, 4.6vw, 72px))); margin-inline: auto; }
 .skip { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 12px; background: var(--bg); transform: translateY(-150%); }
 .skip:focus { transform: none; }
-.site-header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid var(--line); background: #101117ef; backdrop-filter: blur(16px); }
+.site-header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid var(--line); background: #091426f2; backdrop-filter: blur(16px); }
 .header-inner, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .header-inner { min-height: 72px; }
 .brand, nav a, .header-contact { text-decoration: none; }
@@ -39,7 +69,7 @@ p, dd { color: var(--muted); line-height: 1.65; }
 .arrow-up-right::before { inset: 0 0 auto auto; width: 5px; height: 5px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
 .arrow-up-right::after { top: 4px; left: -1px; width: 11px; border-top: 1px solid currentColor; transform: rotate(-45deg); }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; white-space: nowrap; }
-.brand span { display: grid; place-items: center; width: 35px; aspect-ratio: 1; border: 1px solid #675680; border-radius: 10px; color: var(--accent); background: #241d34; font: 700 .8rem ui-monospace, monospace; }
+.brand span { display: grid; place-items: center; width: 35px; aspect-ratio: 1; border: 1px solid #537798; border-radius: 10px; color: var(--accent); background: #142c47; font: 700 .8rem ui-monospace, monospace; }
 nav { display: flex; align-items: center; gap: clamp(12px, 2.7vw, 36px); }
 nav a, .header-contact { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .88rem; font-weight: 620; }
 nav a { color: var(--muted); }
@@ -54,17 +84,17 @@ h1 em { color: var(--accent); font-weight: 400; }
 .hero-copy { max-width: 38ch; margin-top: 22px; font-size: clamp(1rem, 1.6vw, 1.14rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; padding: 9px 13px; color: var(--text); font-size: .88rem; font-weight: 720; text-decoration: none; }
-.button:hover { border-color: var(--accent); background: #252035; }
-.primary { color: #171024; background: var(--accent); border-color: var(--accent); }
-.primary:hover { background: #e7dbff; }
-.instrument { min-width: 0; overflow: hidden; border: 1px solid #4c415f; border-radius: 20px; box-shadow: 0 22px 70px #09070f65; background: var(--panel-deep); }
+.button:hover { border-color: var(--accent); background: #1b3a59; }
+.primary { color: #0b2337; background: var(--accent); border-color: var(--accent); }
+.primary:hover { background: #d3edff; }
+.instrument { min-width: 0; overflow: hidden; border: 1px solid #36536e; border-radius: 20px; box-shadow: 0 22px 70px #030a16a0; background: var(--panel-deep); }
 .instrument-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 19px 20px 14px; }
 .eyebrow { color: var(--accent); font: 650 .72rem/1.4 ui-monospace, 'Cascadia Mono', monospace; letter-spacing: .09em; text-transform: uppercase; }
 .instrument h2 { margin-top: 5px; font-size: clamp(1rem, 1.8vw, 1.32rem); line-height: 1.22; }
 .readout { flex-shrink: 0; text-align: right; }
 .readout output { display: block; color: var(--mint); font-size: clamp(1.35rem, 3vw, 2.15rem); line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
 .readout small, .plot-label { color: var(--muted); font: .69rem ui-monospace, monospace; }
-.plot { position: relative; height: clamp(188px, 24vw, 278px); margin: 0 16px; border: 1px solid #292b3c; border-radius: 9px; background: radial-gradient(ellipse at 50% 50%, #231b35, #141622 78%); }
+.plot { position: relative; height: clamp(188px, 24vw, 278px); margin: 0 16px; border: 1px solid #2d465e; border-radius: 9px; background: radial-gradient(ellipse at 50% 50%, #182f4a, #102138 78%); }
 .plot canvas { display: block; width: 100%; height: 100%; }
 .plot-label { position: absolute; pointer-events: none; }
 .plot-y { top: 10px; left: 10px; }
@@ -74,18 +104,18 @@ h1 em { color: var(--accent); font-weight: 400; }
 .legend i { display: inline-block; background: var(--accent); }
 .legend .sample { width: 7px; height: 7px; border-radius: 50%; }
 .legend .axis { width: 15px; height: 2px; background: var(--mint); }
-.plot-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 12px; padding: 12px 19px 14px; border-top: 1px solid #292b3c; font-size: .84rem; }
+.plot-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 12px; padding: 12px 19px 14px; border-top: 1px solid #2d465e; font-size: .84rem; }
 .plot-control output { min-width: 36px; color: var(--mint); text-align: right; }
 input[type=range] { display: block; width: 100%; min-height: 28px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .plot-control input { grid-column: 1 / -1; }
 .section { margin-top: clamp(56px, 8vw, 104px); }
 .section-heading { margin-bottom: 19px; }
 .section-heading h2, .contact h2 { margin-top: 5px; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; font-size: clamp(2.55rem, 5vw, 4.5rem); line-height: 1.04; }
-.feature { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(230px, .75fr); border: 1px solid #514464; border-radius: 19px; background: radial-gradient(ellipse at 0 100%, #2a213a, transparent 79%), var(--panel); }
+.feature { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(230px, .75fr); border: 1px solid #385775; border-radius: 19px; background: radial-gradient(ellipse at 0 100%, #193650, transparent 79%), var(--panel); }
 .feature-copy, .feature-details { padding: clamp(20px, 4vw, 42px); }
 .feature h3 { margin: 8px 0 12px; font-size: clamp(1.8rem, 4vw, 3.4rem); line-height: 1.04; letter-spacing: -.05em; }
 .feature-copy > p:last-of-type { max-width: 53ch; }
-.feature-details { display: grid; align-content: center; gap: 16px; border-left: 1px solid #514464; }
+.feature-details { display: grid; align-content: center; gap: 16px; border-left: 1px solid #385775; }
 .feature-details div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .feature-details div:last-child { border: 0; padding-bottom: 0; }
 .feature-details dt { color: var(--muted); font-size: .85rem; }
@@ -98,23 +128,18 @@ input[type=range] { display: block; width: 100%; min-height: 28px; margin: 0; ac
 .card .button { margin-top: 15px; }
 .card p:not(.eyebrow), .reference { font-size: .92rem; }
 .artifact-control { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 15px; font-size: .85rem; }
-select { min-height: 38px; padding: 4px 8px; border: 1px solid #5c5170; border-radius: 6px; color: var(--text); background: var(--panel-deep); font: inherit; }
+select { min-height: 38px; padding: 4px 8px; border: 1px solid #4a6a86; border-radius: 6px; color: var(--text); background: var(--panel-deep); font: inherit; }
 .artifact-control output { width: 100%; color: var(--mint); font-weight: 650; }
 .reference { margin-top: 14px; }
-.reference a, footer a, .globe-caption a { color: var(--accent); text-underline-offset: 4px; }
-.about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); align-items: stretch; gap: clamp(20px, 5vw, 65px); }
-.timeline { display: grid; gap: 15px; margin-top: 20px; padding-left: 15px; border-left: 1px solid #675680; }
+.reference a, footer a { color: var(--accent); text-underline-offset: 4px; }
+.about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); align-items: start; gap: clamp(20px, 5vw, 65px); }
+.timeline { display: grid; gap: 15px; padding: clamp(18px, 3vw, 29px); border: 1px solid var(--line); border-left: 2px solid #79add6; border-radius: 12px; background: var(--panel); }
 .timeline dt { font-weight: 700; }
 .timeline dd { margin: 3px 0 0; font-size: .9rem; }
-.globe-panel { display: grid; align-content: center; justify-items: center; min-height: 285px; padding: 22px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: repeating-radial-gradient(circle at 50% 47%, transparent 0 36px, #45405a55 37px, transparent 38px), radial-gradient(circle at 50% 44%, #29294a, #141621 73%); }
-.theme-globe { width: min(100%, 225px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 34% 30%, transparent 26%, #06172b85 73%, #030b17 100%), url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Land_ocean_ice_2048.jpg') 68% center / 200% 100%, radial-gradient(circle at 30% 30%, #677eac, #1a254b 70%); box-shadow: 0 0 32px #9795fb45; }
-.theme-globe canvas { display: block; width: 100%; height: 100%; }
-.globe-caption { display: grid; justify-items: center; gap: 4px; margin-top: 14px; }
-.globe-caption a { font-size: .73rem; }
-.contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: clamp(23px, 4.5vw, 52px); border: 1px solid #514464; border-radius: 18px; background: linear-gradient(120deg, #272036, var(--panel) 78%); }
+.contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: clamp(23px, 4.5vw, 52px); border: 1px solid #385775; border-radius: 18px; background: linear-gradient(120deg, #173553, var(--panel) 78%); }
 .contact p:last-child { margin-top: 8px; }
 .contact .actions { margin: 0; }
-footer { margin-block: 24px; font-size: .82rem; }
+footer { flex-wrap: wrap; margin-block: 24px; font-size: .82rem; }
 @media (max-width: 880px) {
   .wide-break { display: none; }
   .hero { gap: 25px; }
@@ -131,7 +156,7 @@ footer { margin-block: 24px; font-size: .82rem; }
   nav { order: 3; width: 100%; justify-content: space-between; gap: 6px; }
   nav a { font-size: .83rem; }
   .cards, .feature { grid-template-columns: 1fr; }
-  .feature-details { border-left: 0; border-top: 1px solid #514464; }
+  .feature-details { border-left: 0; border-top: 1px solid #385775; }
   .contact .actions { gap: 7px; }
   .button { font-size: .82rem; gap: 8px; }
 }
@@ -139,6 +164,7 @@ footer { margin-block: 24px; font-size: .82rem; }
   </style>
 </head>
 <body>
+  <div class="earth-background" aria-hidden="true"><div class="theme-globe"><canvas width="360" height="360"></canvas></div></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -206,9 +232,8 @@ footer { margin-block: 24px; font-size: .82rem; }
       <div>
         <div class="section-heading"><p class="eyebrow">Background</p><h2 id="about-title">About me</h2></div>
         <p>I’m a final-year BS Mathematics student from Multan, Pakistan. I study optimization, game theory, cryptography and machine learning. I use Python, Java, MySQL and Excel to apply those ideas to practical problems.</p>
-        <dl class="timeline"><div><dt>BS Mathematics · 7th semester</dt><dd>Simplex and Two-Phase methods, game theory and machine learning.</dd></div><div><dt>Textile and fabric mill experience</dt><dd>Worked with production, wastage, loom downtime and inventory topics in an industrial setting.</dd></div><div><dt>Career goal</dt><dd>Data analyst or Python/Java developer, with a long-term focus on AI and data science.</dd></div></dl>
       </div>
-      <div class="globe-panel"><div class="theme-globe" aria-hidden="true"><canvas width="320" height="320"></canvas></div><div class="globe-caption"><strong>Multan, Pakistan</strong><a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">Earth imagery credit <span class="arrow-up-right" aria-hidden="true"></span></a></div></div>
+      <dl class="timeline"><div><dt>BS Mathematics · 7th semester</dt><dd>Simplex and Two-Phase methods, game theory and machine learning.</dd></div><div><dt>Textile and fabric mill experience</dt><dd>Worked with production, wastage, loom downtime and inventory topics in an industrial setting.</dd></div><div><dt>Career goal</dt><dd>Data analyst or Python/Java developer, with a long-term focus on AI and data science.</dd></div></dl>
     </section>
 
     <section class="section" id="skills" aria-labelledby="skills-title">
@@ -225,7 +250,7 @@ footer { margin-block: 24px; font-size: .82rem; }
       <div class="actions"><a class="button primary" href="tel:+923245759036">Call 03245759036</a><a class="button quiet" href="https://www.facebook.com/share/1CVRT5tmzU/" target="_blank" rel="noopener noreferrer">Facebook</a><a class="button quiet" href="https://www.linkedin.com/in/kashif-riaz-737b04365?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button quiet" href="https://www.instagram.com/kashifriaz9181?dlrf=MWlwejQ4M2J3bGdwZw==" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     </section>
   </main>
-  <footer class="shell"><p>© 2026 Kashif Riaz</p><a href="#home">Back to top</a></footer>
+  <footer class="shell"><p>© 2026 Kashif Riaz · <a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">Earth imagery credit</a></p><a href="#home">Back to top</a></footer>
   <script>
 (() => {
   const canvas = document.getElementById('pca-plot');
@@ -276,7 +301,7 @@ footer { margin-block: 24px; font-size: .82rem; }
     const originY = height / 2;
 
     context.lineWidth = 1;
-    context.strokeStyle = '#77739835';
+    context.strokeStyle = '#6d9bc54a';
     context.beginPath();
     for (let x = originX % scale; x < width; x += scale) {
       context.moveTo(x, 0);
@@ -287,7 +312,7 @@ footer { margin-block: 24px; font-size: .82rem; }
       context.lineTo(width, y);
     }
     context.stroke();
-    context.strokeStyle = '#928bb58a';
+    context.strokeStyle = '#9ab9d98a';
     context.beginPath();
     context.moveTo(0, originY);
     context.lineTo(width, originY);
@@ -298,7 +323,7 @@ footer { margin-block: 24px; font-size: .82rem; }
     context.translate(originX, originY);
     context.scale(scale, -scale);
     context.lineWidth = 1 / scale;
-    context.strokeStyle = '#cbb2ff55';
+    context.strokeStyle = '#a8dbff58';
     context.beginPath();
     for (const [x, y] of points) {
       const score = x * pcX + y * pcY;
@@ -307,14 +332,14 @@ footer { margin-block: 24px; font-size: .82rem; }
     }
     context.stroke();
 
-    context.strokeStyle = '#a7f3d0';
+    context.strokeStyle = '#a5efd9';
     context.lineWidth = 2 / scale;
     context.beginPath();
     context.moveTo(-3.05 * pcX, -3.05 * pcY);
     context.lineTo(3.05 * pcX, 3.05 * pcY);
     context.stroke();
 
-    context.fillStyle = '#d7c3ff';
+    context.fillStyle = '#a8dbff';
     for (const [x, y] of points) {
       context.beginPath();
       context.arc(x, y, 3 / scale, 0, 2 * Math.PI);
@@ -435,7 +460,7 @@ highlightSection();
     }
 
     draw(.18 * width);
-    canvas.style.background = '#151e34';
+    canvas.parentElement.style.background = '#091426';
     motion.addEventListener('change', updateAnimation);
     document.addEventListener('visibilitychange', updateAnimation);
     new IntersectionObserver(([entry]) => {
