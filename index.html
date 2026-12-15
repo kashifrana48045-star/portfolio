@@ -31,14 +31,14 @@ p, dd { color: var(--muted); line-height: 1.65; }
 .shell { width: min(1200px, calc(100% - 2 * clamp(18px, 5vw, 78px))); margin-inline: auto; }
 .site-backdrop { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: var(--paper); }
 .site-backdrop::before, .site-backdrop::after { content: ''; position: absolute; inset: 0; }
-.site-backdrop::before { inset: -155px 0 0; background: url('./assets/earth-observation.webp') 96% top / cover no-repeat; }
+.site-backdrop::before { inset: -155px 0 0; background: url('./assets/earth-observation.webp') 96% top / cover no-repeat; filter: brightness(.83) saturate(1.14); }
 .site-backdrop::after {
-  background: linear-gradient(90deg, #f3f6f7fa 2%, #f3f6f7ed 35%, #f3f6f7a1 58%, #f3f6f744 100%),
-    linear-gradient(0deg, #f3f6f7e6 0%, #f3f6f700 67%);
+  background: linear-gradient(90deg, #f3f6f7fa 2%, #f3f6f7ed 35%, #f3f6f782 58%, #f3f6f717 100%),
+    linear-gradient(0deg, #f3f6f7de 0%, #f3f6f700 55%);
 }
 @media (max-width: 620px) {
   .site-backdrop::before { inset: 0; background-position: 76% center; }
-  .site-backdrop::after { background: linear-gradient(90deg, #f3f6f7ed 0%, #f3f6f7a6 100%), linear-gradient(0deg, #f3f6f7cc, #f3f6f700 70%); }
+  .site-backdrop::after { background: linear-gradient(90deg, #f3f6f7ed 0%, #f3f6f78a 100%), linear-gradient(0deg, #f3f6f7cc, #f3f6f700 70%); }
 }
 .skip { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 12px; border-radius: 6px; background: var(--white); transform: translateY(-150%); }
 .skip:focus { transform: none; }
