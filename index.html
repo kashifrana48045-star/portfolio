@@ -128,11 +128,21 @@ input[type=range] { display: block; width: 100%; min-height: 28px; margin: 0; ac
 .plot-control input { grid-column: 1 / -1; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .projects { margin-top: 14px; }
-.project-highlight { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 15px 24px; margin-top: 14px; border-left: 3px solid var(--green); }
-.project-summary { flex: 1 1 320px; }
-.project-highlight h3 { font: 400 clamp(1.65rem, 3vw, 2.6rem)/1.04 var(--serif); letter-spacing: -.04em; }
-.project-summary > p:last-child { max-width: 62ch; }
-.project-highlight .actions, .project-highlight .button { margin-top: 0; }
+.project-feature { margin-top: 14px; }
+.project-feature h3 { font-size: clamp(1.8rem, 3.8vw, 3.3rem); overflow-wrap: anywhere; }
+.comparison-preview .readout output { font-size: clamp(.94rem, 2vw, 1.38rem); }
+.comparison-chart { margin: 0 12px 12px; padding: 13px; border: 1px solid #b6cbbd; border-radius: 7px; background: repeating-linear-gradient(90deg, #547c5311 0 1px, transparent 1px 25%), #f6faf3; }
+.comparison-bars { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 8px; font-size: .78rem; }
+.bar-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-track { display: block; grid-column: 1 / -1; height: 8px; overflow: hidden; border-radius: 10px; background: #dce9db; }
+.bar-fill { display: block; width: var(--bar); height: 100%; border-radius: inherit; background: #4a7467; }
+.bar-row.best .bar-fill { background: #a84b17; }
+.bar-row.best b { color: #894016; }
+.comparison-note { padding: 0 13px 12px; font-size: .73rem; line-height: 1.45; }
+.metric-control { padding-bottom: 12px; }
+.metric-control select { max-width: 100%; font-size: .8rem; }
+@media (max-width: 360px) { .metric-control { grid-template-columns: 1fr; } }
 .card { min-width: 0; padding: clamp(17px, 2.4vw, 27px); border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
 .card h3 { margin-bottom: 7px; font-size: 1.1rem; line-height: 1.3; }
 .card .eyebrow { margin-bottom: 7px; }
@@ -227,27 +237,56 @@ footer { flex-wrap: wrap; margin-block: 24px; font-size: .82rem; }
         <noscript><p>Enable JavaScript to interact with the PCA plot.</p></noscript>
       </figure>
       </article>
-      <article class="card project-highlight" id="quote-ledger" aria-labelledby="quote-ledger-title">
-        <div class="project-summary">
+      <article class="feature project-feature" id="quote-ledger" aria-labelledby="quote-ledger-title">
+        <div class="feature-copy">
           <p class="eyebrow">Generative AI · Hackathon 2026 team project</p>
           <h3 id="quote-ledger-title">Quote Ledger</h3>
           <p>Compare the total cost of supplier quotes, including delivery, taxes and discounts. The AI decision assistant can explain the recommendation in English or Roman Urdu.</p>
-        </div>
-        <div class="actions">
+          <div class="actions">
           <a class="button primary" href="https://caspam-quote-explainer.vercel.app/">Open Quote Ledger demo <span class="arrow-up-right" aria-hidden="true"></span></a>
           <a class="button quiet" href="https://github.com/callmemrsheeqa-oss/total-cost-comparison-supplier-quote">View source <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
+        </div>
+        <figure class="instrument comparison-preview" id="quote-preview" aria-labelledby="quote-plot-title">
+          <figcaption class="instrument-head">
+            <div><span class="eyebrow">Illustrative supplier quotes</span><h4 id="quote-plot-title">Total cost comparison</h4></div>
+            <div class="readout"><output id="quote-winner" for="quote-quantity">Supplier B</output><small>Lowest cost</small></div>
+          </figcaption>
+          <div class="comparison-chart">
+            <ul class="comparison-bars" aria-label="Total cost in Pakistani rupees">
+              <li class="bar-row"><span class="bar-label">Supplier A</span><b>PKR 4,662</b><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:86.3013698630137%"></span></span></li>
+              <li class="bar-row best"><span class="bar-label">Supplier B</span><b>PKR 4,640</b><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:85.89411329137357%"></span></span></li>
+              <li class="bar-row"><span class="bar-label">Supplier C</span><b>PKR 5,402</b><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:100%"></span></span></li>
+            </ul>
+          </div>
+          <div class="plot-control"><label for="quote-quantity">Order quantity</label><output id="quote-quantity-label" for="quote-quantity">40 units</output><input id="quote-quantity" type="range" min="10" max="100" step="5" value="40"></div>
+          <p class="comparison-note">Sample totals include pack rounding, delivery and discounts.</p>
+        </figure>
       </article>
-      <article class="card project-highlight" id="cryptography-lab" aria-labelledby="cryptography-lab-title">
-        <div class="project-summary">
+      <article class="feature project-feature" id="cryptography-lab" aria-labelledby="cryptography-lab-title">
+        <div class="feature-copy">
           <p class="eyebrow">Cryptography · Game Theory project</p>
           <h3 id="cryptography-lab-title">Cryptographic Algorithm Comparison Lab</h3>
           <p>Compares DES-CBC, AES-256-GCM and ChaCha20-Poly1305 on the same input. The lab shows timing, output size and how flipping a single input bit changes the encrypted output.</p>
-        </div>
-        <div class="actions">
+          <div class="actions">
           <a class="button primary" href="https://cryptographic-algorithm-comparison.vercel.app/">Open cryptography lab <span class="arrow-up-right" aria-hidden="true"></span></a>
           <a class="button quiet" href="https://github.com/aqsa745-s/Cryptographic-Algorithm-Comparison-Lab-/tree/main">View GitHub source <span class="arrow-up-right" aria-hidden="true"></span></a>
         </div>
+        </div>
+        <figure class="instrument comparison-preview" id="crypto-preview" aria-labelledby="crypto-plot-title">
+          <figcaption class="instrument-head">
+            <div><span class="eyebrow">Parameters used in the lab</span><h4 id="crypto-plot-title">Compare encryption algorithms</h4></div>
+          </figcaption>
+          <div class="comparison-chart">
+            <ul class="comparison-bars" aria-label="Algorithm parameter values">
+              <li class="bar-row" data-key-bits="64" data-nonce-bytes="8"><span class="bar-label">DES-CBC</span><b>64 bits</b><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:25%"></span></span></li>
+              <li class="bar-row" data-key-bits="256" data-nonce-bytes="12"><span class="bar-label">AES-256-GCM</span><b>256 bits</b><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:100%"></span></span></li>
+              <li class="bar-row" data-key-bits="256" data-nonce-bytes="12"><span class="bar-label">ChaCha20-Poly1305</span><b>256 bits</b><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar:100%"></span></span></li>
+            </ul>
+          </div>
+          <div class="plot-control metric-control"><label for="crypto-metric">Comparison metric</label><select id="crypto-metric"><option value="key">Key input size</option><option value="nonce">Nonce / IV size</option></select></div>
+          <p class="comparison-note">DES is included for historical comparison. The 64-bit key input includes parity bits.</p>
+        </figure>
       </article>
       <div class="cards projects">
         <article class="card"><p class="eyebrow">Excel · Data analysis</p><h3>Inventory Risk Dashboard</h3><p>Classifies inventory by risk level to highlight slow-moving, high-risk stock.</p></article>
@@ -437,6 +476,52 @@ window.addEventListener('hashchange', highlightSection);
 highlightSection();
 
 
+(() => {
+  const quantity = document.getElementById('quote-quantity');
+  const quantityLabel = document.getElementById('quote-quantity-label');
+  const winner = document.getElementById('quote-winner');
+  const quoteRows = [...document.querySelectorAll('#quote-preview .bar-row')];
+  const metric = document.getElementById('crypto-metric');
+  const cryptoRows = [...document.querySelectorAll('#crypto-preview .bar-row')];
+  const pkNumber = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 });
+  const sample = [
+    { packSize: 20, packPrice: 2200, discount: .02, delivery: 350 },
+    { packSize: 10, packPrice: 1160, discount: 0, delivery: 0 },
+    { packSize: 25, packPrice: 2580, discount: .05, delivery: 500 }
+  ];
+
+  function drawBars(rows, values, unit, highlight) {
+    const max = Math.max(...values);
+    for (const [index, row] of rows.entries()) {
+      row.classList.toggle('best', Boolean(highlight && values[index] === highlight));
+      row.querySelector('b').textContent = unit(values[index]);
+      row.querySelector('.bar-fill').style.setProperty('--bar', `${100 * values[index] / max}%`);
+    }
+  }
+
+  function updateQuotes() {
+    const units = Number(quantity.value);
+    const totals = sample.map(({ packSize, packPrice, discount, delivery }) =>
+      Math.round(Math.ceil(units / packSize) * packPrice * (1 - discount) + delivery));
+    const minimum = Math.min(...totals);
+    const leaders = quoteRows.filter((row, index) => totals[index] === minimum)
+      .map(row => row.querySelector('.bar-label').textContent.trim());
+    quantityLabel.value = `${units} units`;
+    winner.value = leaders.join(' & ');
+    drawBars(quoteRows, totals, value => `PKR ${pkNumber.format(value)}`, minimum);
+  }
+
+  function updateCrypto() {
+    const showKey = metric.value === 'key';
+    const values = cryptoRows.map(row => Number(showKey ? row.dataset.keyBits : row.dataset.nonceBytes));
+    drawBars(cryptoRows, values, value => `${value} ${showKey ? 'bits' : 'bytes'}`);
+  }
+
+  quantity.addEventListener('input', updateQuotes);
+  metric.addEventListener('change', updateCrypto);
+  updateQuotes();
+  updateCrypto();
+})();
   </script>
   <script defer src="./assets/satellite-orbit.js"></script>
 </body>
