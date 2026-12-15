@@ -34,6 +34,10 @@ p, dd { color: var(--muted); line-height: 1.65; }
 .header-inner, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .header-inner { min-height: 72px; }
 .brand, nav a, .header-contact { text-decoration: none; }
+.arrow-up-right { display: inline-block; position: relative; flex: 0 0 9px; width: 9px; height: 9px; margin-inline: 2px; vertical-align: .05em; }
+.arrow-up-right::before, .arrow-up-right::after { content: ""; position: absolute; }
+.arrow-up-right::before { inset: 0 0 auto auto; width: 5px; height: 5px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
+.arrow-up-right::after { top: 4px; left: -1px; width: 11px; border-top: 1px solid currentColor; transform: rotate(-45deg); }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; white-space: nowrap; }
 .brand span { display: grid; place-items: center; width: 35px; aspect-ratio: 1; border: 1px solid #675680; border-radius: 10px; color: var(--accent); background: #241d34; font: 700 .8rem ui-monospace, monospace; }
 nav { display: flex; align-items: center; gap: clamp(12px, 2.7vw, 36px); }
@@ -142,7 +146,7 @@ footer { margin-block: 24px; font-size: .82rem; }
       <nav aria-label="Portfolio sections">
         <a href="#projects">Projects</a><a href="#artifacts">Artifact Lab</a><a href="#about">About</a><a href="#skills">Skills</a>
       </nav>
-      <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="header-contact" href="#contact">Contact <span class="arrow-up-right" aria-hidden="true"></span></a>
     </div>
   </header>
 
@@ -155,7 +159,7 @@ footer { margin-block: 24px; font-size: .82rem; }
         </div>
         <h1 id="hero-title">Finding structure<br class="wide-break"> in <em>real data.</em></h1>
         <p class="hero-copy">I use mathematics to understand complex data, from textile mill inventory to the patterns behind machine learning.</p>
-        <div class="actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="button quiet" href="#artifacts">Try the Artifact Lab <span aria-hidden="true">↗</span></a></div>
+        <div class="actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="button quiet" href="#artifacts">Try the Artifact Lab <span class="arrow-up-right" aria-hidden="true"></span></a></div>
       </div>
 
       <figure class="instrument" aria-labelledby="plot-title">
@@ -177,7 +181,7 @@ footer { margin-block: 24px; font-size: .82rem; }
       <div class="section-heading"><p class="eyebrow">Selected work</p><h2 id="projects-title">Projects</h2></div>
       <article class="feature">
         <div class="feature-copy"><p class="eyebrow">Interactive machine learning course</p><h3>MATH 461<br>Machine Learning Studio</h3><p>An undergraduate lab with 2D and 3D experiments, Python examples and quizzes. Choose a module or start with the PCA experiment.</p>
-          <div class="actions"><a class="button primary" href="./MATH461_Interactive_Lab.html">Open the studio <span aria-hidden="true">↗</span></a><a class="button quiet" href="./MATH461_Interactive_Lab.html#module-16">Open PCA demo <span aria-hidden="true">↗</span></a></div>
+          <div class="actions"><a class="button primary" href="./MATH461_Interactive_Lab.html">Open the studio <span class="arrow-up-right" aria-hidden="true"></span></a><a class="button quiet" href="./MATH461_Interactive_Lab.html#module-16">Open PCA demo <span class="arrow-up-right" aria-hidden="true"></span></a></div>
         </div>
         <dl class="feature-details"><div><dt>Modules</dt><dd>19</dd></div><div><dt>Visual experiments</dt><dd>2D + 3D</dd></div><div><dt>Featured topic</dt><dd>PCA</dd></div></dl>
       </article>
@@ -191,11 +195,11 @@ footer { margin-block: 24px; font-size: .82rem; }
     <section class="section" id="artifacts" aria-labelledby="artifacts-heading">
       <div class="section-heading"><p class="eyebrow">Interactive experiments</p><h2 id="artifacts-heading">Digital Artifact Lab</h2></div>
       <div class="cards artifacts">
-        <article class="card"><h3>PCA Projection Explorer</h3><p>Follow each observation as it projects onto the direction of greatest variance.</p><a class="button quiet" href="./MATH461_Interactive_Lab.html#module-16">Open projection demo <span aria-hidden="true">↗</span></a></article>
+        <article class="card"><h3>PCA Projection Explorer</h3><p>Follow each observation as it projects onto the direction of greatest variance.</p><a class="button quiet" href="./MATH461_Interactive_Lab.html#module-16">Open projection demo <span class="arrow-up-right" aria-hidden="true"></span></a></article>
         <article class="card"><h3>Explained Variance</h3><p>Choose how many components to retain from eigenvalues of 4, 2, 1 and 1.</p><div class="artifact-control"><label for="artifact-components">Components retained</label><select id="artifact-components"><option>1</option><option>2</option><option>3</option><option>4</option></select><output id="artifact-variance" for="artifact-components">50% of variance retained</output></div></article>
         <article class="card"><h3>Correlation &amp; Risk</h3><p>Change the correlation between two equally weighted assets, each with 20% volatility.</p><div class="artifact-control"><label for="artifact-correlation">Asset correlation</label><input id="artifact-correlation" type="range" min="-1" max="1" step="0.1" value="0"><output id="artifact-risk" for="artifact-correlation">Correlation 0.0 · Volatility 14.1%</output></div></article>
       </div>
-      <p class="reference">Lab reference <a href="https://drimranjavaid.com/artifact-lab/">IJ Artifact Lab by Dr. Imran Javaid <span aria-hidden="true">↗</span></a></p>
+      <p class="reference">Lab reference <a href="https://drimranjavaid.com/artifact-lab/">IJ Artifact Lab by Dr. Imran Javaid <span class="arrow-up-right" aria-hidden="true"></span></a></p>
     </section>
 
     <section class="section about" id="about" aria-labelledby="about-title">
@@ -204,7 +208,7 @@ footer { margin-block: 24px; font-size: .82rem; }
         <p>I’m a final-year BS Mathematics student from Multan, Pakistan. I study optimization, game theory, cryptography and machine learning. I use Python, Java, MySQL and Excel to apply those ideas to practical problems.</p>
         <dl class="timeline"><div><dt>BS Mathematics · 7th semester</dt><dd>Simplex and Two-Phase methods, game theory and machine learning.</dd></div><div><dt>Textile and fabric mill experience</dt><dd>Worked with production, wastage, loom downtime and inventory topics in an industrial setting.</dd></div><div><dt>Career goal</dt><dd>Data analyst or Python/Java developer, with a long-term focus on AI and data science.</dd></div></dl>
       </div>
-      <div class="globe-panel"><div class="theme-globe" aria-hidden="true"><canvas width="320" height="320"></canvas></div><div class="globe-caption"><strong>Multan, Pakistan</strong><a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">Earth imagery credit <span aria-hidden="true">↗</span></a></div></div>
+      <div class="globe-panel"><div class="theme-globe" aria-hidden="true"><canvas width="320" height="320"></canvas></div><div class="globe-caption"><strong>Multan, Pakistan</strong><a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">Earth imagery credit <span class="arrow-up-right" aria-hidden="true"></span></a></div></div>
     </section>
 
     <section class="section" id="skills" aria-labelledby="skills-title">
@@ -221,7 +225,7 @@ footer { margin-block: 24px; font-size: .82rem; }
       <div class="actions"><a class="button primary" href="tel:+923245759036">Call 03245759036</a><a class="button quiet" href="https://www.facebook.com/share/1CVRT5tmzU/" target="_blank" rel="noopener noreferrer">Facebook</a><a class="button quiet" href="https://www.linkedin.com/in/kashif-riaz-737b04365?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button quiet" href="https://www.instagram.com/kashifriaz9181?dlrf=MWlwejQ4M2J3bGdwZw==" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     </section>
   </main>
-  <footer class="shell"><p>© 2026 Kashif Riaz</p><a href="#home">Back to top ↑</a></footer>
+  <footer class="shell"><p>© 2026 Kashif Riaz</p><a href="#home">Back to top</a></footer>
   <script>
 (() => {
   const canvas = document.getElementById('pca-plot');
