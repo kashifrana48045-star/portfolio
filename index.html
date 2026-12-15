@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kashif Riaz, BS Mathematics student in Multan. Explore interactive machine learning, applied mathematics, and data analysis projects.">
   <meta name="theme-color" content="#f3f6f7">
-  <title>Kashif Riaz — Mathematics &amp; Data Portfolio</title>
+  <title>https://kashifrana48045-star.github.io/portfolio/</title>
+  <meta property="og:site_name" content="https://kashifrana48045-star.github.io/portfolio/">
+  <meta property="og:title" content="https://kashifrana48045-star.github.io/portfolio/">
+  <link rel="canonical" href="https://kashifrana48045-star.github.io/portfolio/">
   <style>
 :root {
   color-scheme: light;
@@ -56,8 +59,9 @@ p, dd { color: var(--muted); line-height: 1.65; }
 .header-inner, footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 .header-inner { min-height: 72px; }
 .brand, nav a, .header-contact { text-decoration: none; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 760; white-space: nowrap; }
-.brand span { display: grid; place-items: center; width: 35px; aspect-ratio: 1; border-radius: 50%; color: var(--white); background: var(--deep); font: 700 .74rem ui-monospace, monospace; }
+.brand { display: inline-flex; min-width: 0; align-items: center; gap: 10px; font-weight: 760; }
+.brand-name { min-width: 0; overflow-wrap: anywhere; font-size: clamp(.74rem, 1.24vw, .9rem); line-height: 1.25; }
+.brand-mark { display: grid; flex: 0 0 35px; place-items: center; width: 35px; aspect-ratio: 1; border-radius: 50%; color: var(--white); background: var(--deep); font: 700 .74rem ui-monospace, monospace; }
 nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 38px); }
 nav a, .header-contact { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .87rem; font-weight: 690; }
 nav a { color: var(--muted); }
@@ -70,7 +74,6 @@ nav a:hover, nav a[aria-current] { color: var(--green); text-decoration: underli
 .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(275px, .75fr); align-items: center; gap: clamp(27px, 5vw, 74px); padding: clamp(45px, 7vw, 92px) 0 clamp(36px, 6vw, 72px); border-bottom: 1px solid var(--line); }
 .eyebrow { color: var(--green); font: 700 .74rem/1.45 ui-monospace, 'Cascadia Mono', monospace; letter-spacing: .09em; text-transform: uppercase; }
 h1 { margin: 9px 0 16px; font: 400 clamp(3.5rem, 8vw, 7.85rem)/.93 var(--serif); letter-spacing: -.075em; }
-.hero-focus { color: var(--green); font: italic 400 clamp(1.35rem, 3.2vw, 2.7rem)/1.16 var(--serif); letter-spacing: -.033em; }
 .hero-copy { max-width: 44ch; margin-top: 15px; font-size: clamp(1rem, 1.55vw, 1.16rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; gap: 12px; min-height: 45px; border: 1px solid #8fa69a; border-radius: 7px; padding: 9px 14px; color: var(--ink); font-size: .88rem; font-weight: 720; text-decoration: none; }
@@ -153,6 +156,7 @@ footer { flex-wrap: wrap; margin-block: 24px; font-size: .82rem; }
 }
 @media (max-width: 530px) {
   .header-inner { flex-wrap: wrap; gap: 0 8px; padding-top: 6px; }
+  .brand { flex: 1 1 195px; }
   nav { order: 3; width: 100%; justify-content: space-between; gap: 6px; }
   nav a { font-size: .81rem; }
   .hero { grid-template-columns: 1fr; gap: 21px; padding-top: 32px; }
@@ -171,7 +175,7 @@ footer { flex-wrap: wrap; margin-block: 24px; font-size: .82rem; }
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#home"><span aria-hidden="true">KR</span> Kashif Riaz</a>
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">KR</span><span class="brand-name">https://kashifrana48045-star.github.io/portfolio/</span></a>
       <nav aria-label="Portfolio sections">
         <a href="#projects">Projects</a><a href="#artifacts">Artifact Lab</a><a href="#about">About</a><a href="#skills">Skills</a>
       </nav>
@@ -184,7 +188,6 @@ footer { flex-wrap: wrap; margin-block: 24px; font-size: .82rem; }
       <div class="intro">
         <p class="eyebrow">BS Mathematics · Final Year</p>
         <h1 id="hero-title">Kashif Riaz</h1>
-        <p class="hero-focus">Applied mathematics &amp; data analysis</p>
         <p class="hero-copy">I build interactive machine learning experiments and use data analysis to study practical problems like inventory risk, textile waste and loom downtime.</p>
         <div class="actions">
           <a class="button primary" href="#projects">Explore my projects <span class="arrow-up-right" aria-hidden="true"></span></a>
