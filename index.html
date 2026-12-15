@@ -32,6 +32,16 @@ p, dd { color: var(--muted); line-height: 1.65; }
 .site-backdrop { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: var(--paper); }
 .site-backdrop::before, .site-backdrop::after { content: ''; position: absolute; inset: 0; }
 .site-backdrop::before { inset: -155px 0 0; background: url('./assets/earth-observation.webp') 96% top / cover no-repeat; filter: brightness(.83) saturate(1.14); }
+.site-backdrop canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
+.site-backdrop[data-orbit="ready"] canvas { display: block; }
+.site-backdrop[data-orbit="ready"]::before {
+  inset: 0;
+  background: radial-gradient(circle at 72% 19%, #8faec36b 0 1px, transparent 2px),
+    radial-gradient(circle at 62% 65%, #a5c0d46b 0 1px, transparent 2px),
+    radial-gradient(circle at 91% 39%, #a5c0d478 0 1px, transparent 2px),
+    radial-gradient(ellipse at 91% 51%, #273f5c, #0e1d33 70%);
+  filter: none;
+}
 .site-backdrop::after {
   background: linear-gradient(90deg, #f3f6f7fa 2%, #f3f6f7ed 35%, #f3f6f782 58%, #f3f6f717 100%),
     linear-gradient(0deg, #f3f6f7de 0%, #f3f6f700 55%);
@@ -157,7 +167,7 @@ footer { flex-wrap: wrap; margin-block: 24px; font-size: .82rem; }
   </style>
 </head>
 <body>
-  <div class="site-backdrop" aria-hidden="true"></div>
+  <div class="site-backdrop" aria-hidden="true"><canvas></canvas></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -266,7 +276,7 @@ footer { flex-wrap: wrap; margin-block: 24px; font-size: .82rem; }
       <a class="button quiet" href="https://www.facebook.com/share/1CVRT5tmzU/" target="_blank" rel="noopener noreferrer">Facebook</a><a class="button quiet" href="https://www.linkedin.com/in/kashif-riaz-737b04365?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button quiet" href="https://www.instagram.com/kashifriaz9181?dlrf=MWlwejQ4M2J3bGdwZw==" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     </section>
   </main>
-  <footer class="shell"><p>© 2026 Kashif Riaz</p><a href="#home">Back to top</a></footer>
+  <footer class="shell"><p>© 2026 Kashif Riaz · <a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg">Earth imagery credit</a></p><a href="#home">Back to top</a></footer>
   <script>
 (() => {
   const canvas = document.getElementById('pca-plot');
@@ -408,5 +418,6 @@ highlightSection();
 
 
   </script>
+  <script defer src="./assets/satellite-orbit.js"></script>
 </body>
 </html>
